@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <title>Internet Radio Player v2.21b · (c) Evergreen26</title>
+    <title>Internet Radio Player v2.23 · (c) Evergreen26</title>
     <style>
       :root {
         --win-bg: rgba(24, 24, 28, 0.96);
@@ -29,16 +29,12 @@
 
       body {
         font-family: 'Segoe UI', 'Malgun Gothic', Tahoma, Geneva, Verdana, sans-serif;
-        background: #10141d;
         background: radial-gradient(circle at top left, #10141d, #05070a);
         min-height: 100vh;
         margin: 0;
         padding: 15px 10px;
-        display: -webkit-flex;
         display: flex;
-        -webkit-justify-content: center;
         justify-content: center;
-        -webkit-align-items: flex-start;
         align-items: flex-start;
         color: var(--text-primary);
         overflow-x: hidden;
@@ -48,7 +44,6 @@
         width: 100%;
         max-width: 540px;
         background: var(--win-bg);
-        -webkit-backdrop-filter: blur(20px);
         backdrop-filter: blur(20px);
         border-radius: 12px;
         border: 1px solid var(--win-border);
@@ -123,11 +118,8 @@
         color: #ff9a9a;
         border-color: rgba(255, 115, 115, 0.65);
       }
-      .disaster-icon-btn:hover {
-        background: #c62828;
-        color: #ffffff;
-        border-color: #ff8a8a;
-      }
+      .disaster-icon-btn:hover { background: #c62828; color: #fff; }
+
       .disaster-region-list {
         display: flex;
         flex-direction: column;
@@ -145,10 +137,9 @@
         border: 1px solid rgba(255, 120, 120, 0.35);
       }
       .disaster-station-info { min-width: 0; flex: 1; }
-      .disaster-station-title { font-size: 13px; font-weight: 700; color: #ffffff; overflow-wrap: anywhere; }
-      .disaster-station-sub { font-size: 11px; color: #ffaaaa; margin-top: 2px; }
+      .disaster-station-title { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 
-      input[type='text'], input[type='password'], select {
+      input[type='text'], select {
         padding: 7px 10px;
         font-size: 13px;
         border: 1px solid var(--win-border);
@@ -180,7 +171,6 @@
         height: 110px;
         overflow-y: auto;
         overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
         background: #141418;
         border: 1px solid var(--win-border);
         border-radius: 6px;
@@ -199,15 +189,8 @@
         align-items: center;
         margin-bottom: 3px;
         min-width: 0;
-        max-width: 100%;
       }
       .station-item:hover { background: var(--accent-color); color: #fff; }
-      .station-item.rejected {
-        background: #201515 !important;
-        color: #775555 !important;
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
 
       .station-list-toolbar {
         display: flex;
@@ -229,22 +212,18 @@
         grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
         gap: 8px;
         align-content: start;
-        width: 100%;
       }
       #radio-list.logo-grid .station-item {
-        min-width: 0;
-        width: 100%;
         min-height: 114px;
         margin: 0;
         padding: 9px 6px;
-        border: 1px solid rgba(255,255,255,.13);
+        border: 1px solid rgba(255, 255, 255, 0.13);
         border-radius: 10px;
         background: #1b202a;
         flex-direction: column;
         justify-content: space-between;
         text-align: center;
         gap: 6px;
-        overflow: hidden;
       }
       #radio-list.logo-grid .station-logo {
         width: 52px;
@@ -253,34 +232,22 @@
         border-radius: 10px;
         background: #fff;
         padding: 3px;
-        flex-shrink: 0;
       }
-      #radio-list.logo-grid .station-label {
-        display: block;
-        width: 100%;
-        font-size: 12px;
-        line-height: 1.25;
-        overflow-wrap: anywhere;
-      }
+      #radio-list.logo-grid .station-label,
       #radio-list.logo-grid .station-tag {
-        margin: 0;
         width: 100%;
-        font-size: 11px !important;
-        white-space: normal;
         overflow-wrap: anywhere;
       }
-      #radio-list.logo-grid .station-item:hover { background: #075ca0; }
 
       audio { width: 100%; margin-bottom: 10px; height: 40px; }
 
       .scope-container {
-        background: #000000;
+        background: #000;
         border-radius: 6px;
         padding: 8px;
         border: 1px solid var(--win-border);
         margin-bottom: 10px;
       }
-
       .scope-toolbar {
         display: flex;
         justify-content: space-between;
@@ -291,18 +258,6 @@
         gap: 6px;
         flex-wrap: wrap;
       }
-
-      .eq-blocked-note {
-        font-size: 11px;
-        color: #ff9e80;
-        background: rgba(255, 110, 64, 0.12);
-        border: 1px solid rgba(255, 110, 64, 0.35);
-        border-radius: 6px;
-        padding: 6px 8px;
-        margin-bottom: 6px;
-      }
-      .eq-blocked-note[hidden] { display: none !important; }
-
       canvas {
         width: 100%;
         height: 130px;
@@ -338,36 +293,21 @@
         border: 1px solid rgba(255, 255, 255, 0.2);
         overflow: hidden;
       }
-
-      .promo-banner {
-        background: linear-gradient(135deg, #003580, #0056b3);
-      }
-
-      /* 2번째 광고: 기존 크기 유지 + 그림 축소/표시 */
-      .promo-banner-sub {
-        background: linear-gradient(135deg, #0b2545, #134074);
-        gap: 8px;
-      }
-
+      .promo-banner { background: linear-gradient(135deg, #003580, #0056b3); }
+      .promo-banner-sub { background: linear-gradient(135deg, #0b2545, #134074); gap: 8px; }
       .promo-banner-sub-thumb {
         height: 40px;
         width: auto;
         max-width: 112px;
         object-fit: contain;
         border-radius: 4px;
-        background: #ffffff;
+        background: #fff;
         padding: 2px;
         flex-shrink: 0;
       }
+      .promo-banner-sub-copy { flex: 1; min-width: 0; line-height: 1.2; }
 
-      .promo-banner-sub-copy {
-        flex: 1;
-        min-width: 0;
-        line-height: 1.2;
-      }
-
-      .header-actions { display: flex; align-items: center; }
-      .header-actions > * + * { margin-left: 6px; }
+      .header-actions { display: flex; align-items: center; gap: 6px; }
       .qr-icon-btn {
         background: transparent;
         color: #fff;
@@ -375,15 +315,13 @@
         border-radius: 6px;
         cursor: pointer;
         font-size: 16px;
-        line-height: 1;
         width: 32px;
         height: 30px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
       }
-      .qr-icon-btn:hover { background: #0078d4; border-color: #0078d4; }
-      .qr-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+      .qr-icon-btn:hover { background: var(--accent-color); border-color: var(--accent-color); }
 
       .modal-backdrop[hidden] { display: none !important; }
       .modal-backdrop {
@@ -405,27 +343,45 @@
         border: 1px solid #666;
         border-radius: 12px;
         padding: 18px;
-        box-shadow: 0 15px 50px #000;
       }
       .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 15px; }
       .qr-single { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 12px 0; }
-      .qr-single img { width: 160px; height: 160px; background: white; padding: 8px; border-radius: 8px; display: block; margin: 10px 0; }
+      .qr-single img { width: 160px; height: 160px; background: #fff; padding: 8px; border-radius: 8px; margin: 10px 0; }
       .qr-single a { color: #75bdff; font-size: 13px; word-break: break-all; }
-      .qr-hint { color: #bbb; font-size: 12px; margin-top: 6px; line-height: 1.4; text-align: center; }
       .audio-line { display: flex; align-items: center; margin: 12px 0; font-size: 13px; }
       .audio-line label { flex: 1; }
-      .audio-line input[type=range] { width: 48%; margin: 0 8px; }
+      .audio-line input[type='range'] { width: 48%; margin: 0 8px; }
       .audio-line output { width: 55px; text-align: right; }
       .modal-dialog select { width: 100%; margin: 6px 0 12px; }
-      .modal-dialog small { color: #bbb; line-height: 1.4; display: block; margin-top: 8px; }
       .option-box { background: #14141a; border: 1px solid #3a3a45; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
       .option-title { font-weight: bold; font-size: 14px; margin-bottom: 6px; color: #7cc4ff; }
       .toggle-label { display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; }
-      .toggle-label input[type="checkbox"] { width: 20px; height: 20px; margin-right: 10px; accent-color: #0078d4; }
+      .toggle-label input[type='checkbox'] { width: 20px; height: 20px; margin-right: 10px; accent-color: var(--accent-color); }
 
-      body.legacy-mode .win11-window { backdrop-filter: none; box-shadow: none; }
-      body.legacy-mode .ticker-text { animation: none; overflow: hidden; text-overflow: ellipsis; }
-      body.eq-blocked .scope-toolbar select, body.eq-blocked #open-audio-btn { opacity: 0.45; }
+      .gate-overlay[hidden] { display: none !important; }
+      .gate-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 20000;
+        background: #070a10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .gate-card {
+        width: 100%;
+        max-width: 440px;
+        background: #171a22;
+        border: 1px solid rgba(255, 110, 110, 0.5);
+        border-radius: 12px;
+        padding: 22px;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .gate-card h2 { margin: 0 0 10px; font-size: 19px; color: #ff9a9a; }
+      .gate-card p { margin: 0 0 14px; font-size: 14px; color: #d8dee9; }
+      .gate-meta { font-size: 12px; color: #9aa5b1; }
 
       body.senior-mode { padding: 10px 6px; }
       body.senior-mode .win11-window { max-width: 640px; border: 2px solid rgba(255, 255, 255, 0.35); }
@@ -440,19 +396,26 @@
     </style>
   </head>
   <body class="senior-mode" oncontextmenu="return false;" ondragstart="return false;">
+    <div id="android-gate-overlay" class="gate-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <h2 id="gate-title">Android 10 이상에서만 지원됩니다</h2>
+        <p>이 Internet Radio Player는 Web Audio EQ 및 최신 스트리밍 안정성을 위해 <strong>Android 10 이상</strong> 기기에서만 동작합니다.</p>
+        <div id="gate-detected-os" class="gate-meta"></div>
+      </div>
+    </div>
+
     <div class="win11-window">
       <div class="win-header">
-        <div>📻 Internet Radio Player <span style="font-size:11px;color:#9cc9ff;font-weight:normal;">v2.21b · (c) Evergreen26</span></div>
-        <button id="install-app-button" class="btn" hidden onclick="installRadioApp()" style="font-size:11px;padding:4px 8px" title="앱 설치">⬇ 설치</button>
+        <div>📻 Internet Radio Player <span style="font-size:11px;color:#9cc9ff;font-weight:normal;">v2.23 · Android 10+ · (c) Evergreen26</span></div>
         <div class="header-actions">
-          <button id="disaster-alert-btn" class="qr-icon-btn disaster-icon-btn" type="button" hidden onclick="openDisasterModal()" title="재난 방송 (비상/재난 알림)" aria-label="재난 방송 열기">🚨</button>
-          <select id="ui-language" aria-label="Menu language" title="Menu language" onchange="setUILanguage(this.value)" style="width:66px;flex:none;padding:3px;font-size:12px;background:#1e1e24;color:white;border:1px solid #666;border-radius:5px">
+          <button id="disaster-alert-btn" class="qr-icon-btn disaster-icon-btn" type="button" hidden onclick="openDisasterModal()" title="재난 방송">🚨</button>
+          <select id="ui-language" aria-label="Menu language" onchange="setUILanguage(this.value)" style="width:66px;flex:none;padding:3px;font-size:12px;">
             <option value="ko">한국어</option>
             <option value="en">EN</option>
           </select>
-          <button class="qr-icon-btn" type="button" onclick="openOptionsModal()" title="옵션 설정" aria-label="옵션 설정">⚙️</button>
-          <button id="open-audio-btn" class="qr-icon-btn" type="button" onclick="openAudioModal()" title="음색·증폭 설정" aria-label="음색·증폭 설정">♫</button>
-          <button class="qr-icon-btn" type="button" onclick="openQRModal()" aria-label="QR 코드 보기" title="QR 코드 보기">▦</button>
+          <button class="qr-icon-btn" type="button" onclick="openOptionsModal()" title="옵션 설정">⚙️</button>
+          <button id="open-audio-btn" class="qr-icon-btn" type="button" onclick="openAudioModal()" title="음색·증폭 설정">♫</button>
+          <button class="qr-icon-btn" type="button" onclick="openQRModal()" title="QR 코드 보기">▦</button>
         </div>
       </div>
 
@@ -466,59 +429,25 @@
           <select id="radio-preset" onchange="selectRadioChannel(this.value)">
             <option value="">-- 지역 / 장르 / HD Radio 검색 --</option>
             <optgroup label="📡 HD Radio">
-              <option value="HD Radio">📻 HD Radio (디지털 고음질 채널)</option>
-              <option value="HD2">📻 HD2 서브채널</option>
+              <option value="HD Radio">📻 HD Radio</option>
+              <option value="HD2">📻 HD2</option>
             </optgroup>
             <optgroup label="🇺🇸 미국 주요 도시">
               <option value="Seattle">Seattle 시애틀</option>
               <option value="New York">New York 뉴욕</option>
               <option value="Los Angeles">Los Angeles 로스앤젤레스</option>
               <option value="Chicago">Chicago 시카고</option>
-              <option value="San Francisco">San Francisco 샌프란시스코</option>
-              <option value="Boston">Boston 보스턴</option>
-              <option value="Miami">Miami 마이애미</option>
-              <option value="Washington DC">Washington D.C.</option>
-              <option value="Houston">Houston 휴스턴</option>
-              <option value="Atlanta">Atlanta 애틀랜타</option>
-            </optgroup>
-            <optgroup label="🇪🇺 유럽 주요 도시">
-              <option value="London">London 런던</option>
-              <option value="Paris">Paris 파리</option>
-              <option value="Berlin">Berlin 베를린</option>
-              <option value="Rome">Rome 로마</option>
-              <option value="Madrid">Madrid 마드리드</option>
-              <option value="Barcelona">Barcelona 바르셀로나</option>
-              <option value="Amsterdam">Amsterdam 암스테르담</option>
-              <option value="Vienna">Vienna 빈</option>
-              <option value="Zurich">Zurich 취리히</option>
-              <option value="Lisbon">Lisbon 리스본</option>
-            </optgroup>
-            <optgroup label="🌎 남아메리카">
-              <option value="Paraguay">🇵🇾 Paraguay 파라과이</option>
             </optgroup>
             <optgroup label="🇰🇷 한국 방송">
               <option value="KBS">KBS</option>
               <option value="MBC">MBC</option>
               <option value="SBS">SBS</option>
-              <option value="CBS">CBS</option>
               <option value="YTN">YTN</option>
-              <option value="EBS">EBS</option>
-              <option value="TBS">TBS</option>
-              <option value="국악방송">국악방송</option>
             </optgroup>
             <optgroup label="🎵 감성 음악">
-              <option value="Soft Rock">Soft Rock / 소프트 록</option>
-              <option value="Ballad">Ballad / 발라드</option>
-              <option value="Easy Listening">Easy Listening / 편안한 음악</option>
               <option value="Jazz">Jazz / 재즈</option>
-              <option value="Smooth Jazz">Smooth Jazz / 스무스 재즈</option>
-              <option value="Chillout">Chillout / 휴식 음악</option>
-              <option value="Lofi">Lo-fi / 로파이</option>
-              <option value="Acoustic">Acoustic / 어쿠스틱</option>
               <option value="Classical">Classical / 클래식</option>
-              <option value="Oldies">Oldies / 추억의 팝</option>
-              <option value="Love Songs">Love Songs / 러브송</option>
-              <option value="Bossa Nova">Bossa Nova / 보사노바</option>
+              <option value="Lofi">Lo-fi / 로파이</option>
             </optgroup>
           </select>
         </div>
@@ -527,77 +456,65 @@
           <select id="user-preset-select" onchange="playUserPreset(this.value)">
             <option value="">-- 저장된 즐겨찾기 --</option>
           </select>
-          <button class="btn" style="background: #d32f2f; color: #fff" onclick="deleteUserPreset()">삭제</button>
+          <button class="btn" style="background:#d32f2f;color:#fff" onclick="deleteUserPreset()">삭제</button>
         </div>
 
         <div id="search-box-row" class="input-group" hidden>
-          <input id="radio-kw" type="text" value="" placeholder="도시, 방송국, HD Radio, 장르 검색" />
+          <input id="radio-kw" type="text" placeholder="도시, 방송국, HD Radio, 장르 검색" />
           <button class="btn btn-accent" onclick="searchRadio()">검색</button>
         </div>
 
         <div class="station-list-toolbar">
-          <div id="search-engine-badge" style="font-size:11px;color:#9cc9ff;margin:-2px 0 2px">검색 엔진: 통합 검색 (Radio Browser + 한국 FM) · HD Radio 지원</div>
+          <div id="search-engine-badge" style="font-size:11px;color:#9cc9ff;">검색 엔진: 통합 검색 (Radio Browser)</div>
           <div class="toolbar-actions">
-            <button id="search-toggle-btn" class="btn" type="button" onclick="toggleSearchBox()" aria-expanded="false">🔍 검색창 열기</button>
-            <button id="station-view-toggle" class="btn" type="button" onclick="toggleStationView()" aria-pressed="true">☷ 목록 보기</button>
+            <button id="search-toggle-btn" class="btn" type="button" onclick="toggleSearchBox()">🔍 검색창 열기</button>
+            <button id="station-view-toggle" class="btn" type="button" onclick="toggleStationView()">☷ 목록 보기</button>
           </div>
         </div>
         <div id="radio-list" class="logo-grid">도시, 방송국, HD Radio 또는 장르를 검색하세요.</div>
 
-        <audio id="radio-player" controls playsinline webkit-playsinline preload="none"></audio>
+        <audio id="radio-player" controls playsinline webkit-playsinline preload="none" crossorigin="anonymous"></audio>
 
+        <!-- 최적화된 EQ 시각화 5종 -->
         <div class="scope-container">
           <div class="scope-toolbar">
-            <div>📊 EQ 시각화 (12종):</div>
-            <select id="scope-mode" onchange="setScopeMode(this.value)" style="padding: 3px 6px; font-size: 12px; background: #1a1a1d; color: #fff;">
+            <div>📊 EQ 시각화 (최적화 5종):</div>
+            <select id="scope-mode" onchange="setScopeMode(this.value)" style="padding:3px 6px;font-size:12px;">
               <option value="no-eq">⚡ 1. NO EQ (절전 / 기본 모드)</option>
-              <option value="combined-wave">🌊 2. 2CH Combined Waveform (L/R Mix)</option>
-              <option value="split-wave">🔀 3. 2CH Split Waveform (Separate L/R)</option>
-              <option value="rainbow-led">🌈 4. Rainbow Micro LED (Split L/R)</option>
-              <option value="cyber-bars">🎛 5. Cyberpunk Peak Bars Spectrum</option>
-              <option value="radial-3d">🎯 6. 3D Radial Circular Beam</option>
-              <option value="particle-cloud">🌌 7. Sci-Fi Plasma Tunnel</option>
-              <option value="spectrum32">📊 8. 32-Band Spectrum Analyzer</option>
-              <option value="stereo-spectrum">🎚 9. Stereo Spectrum L/R</option>
-              <option value="smooth-curve">🌊 10. Smooth Spectrum Curve</option>
-              <option value="retro">🟢 11. Retro Analog Analyzer</option>
-              <option value="waterfall">🌈 12. Spectrum Waterfall</option>
+              <option value="combined-wave">🌊 2. 2CH Waveform (실시간 파형)</option>
+              <option value="cyber-bars">🎛 3. Peak Spectrum Bars (피크 막대)</option>
+              <option value="rainbow-led">🌈 4. Stereo LED Meter (L/R 분리)</option>
+              <option value="radial-3d">🎯 5. Radial Circular Scope (원형 빔)</option>
             </select>
-          </div>
-          <div id="eq-blocked-banner" class="eq-blocked-note" hidden>
-            ⚠️ Android 5 이하 구형 기기/호환 모드에서는 EQ 시각화 및 음색 EQ 옵션이 차단됩니다.
           </div>
           <canvas id="scopeCanvas"></canvas>
         </div>
 
         <div class="record-panel">
           <div>
-            <strong style="font-size: 13px">🎙️ 오디오 녹음</strong>
-            <div id="recStatus" style="font-size: 12px; color: var(--text-secondary)">대기 중</div>
+            <strong style="font-size:13px">🎙️ 오디오 녹음</strong>
+            <div id="recStatus" style="font-size:12px;color:var(--text-secondary)">대기 중</div>
           </div>
-          <div style="display: flex;">
+          <div style="display:flex;">
             <button id="recBtn" class="btn btn-accent" onclick="toggleAudioRecord()">녹음 시작</button>
-            <a id="audioSave" class="btn" style="display: none; background: #388e3c; color: #fff; text-decoration: none; margin-left: 6px;" download="radio_recording.mp3">MP3 저장</a>
+            <a id="audioSave" class="btn" style="display:none;background:#388e3c;color:#fff;text-decoration:none;margin-left:6px;" download="radio_recording.mp3">MP3 저장</a>
           </div>
         </div>
 
-        <!-- Trip.com Sponsor Link 1 -->
         <a href="https://www.trip.com/t/NpZOOtR5kX2" target="_blank" rel="noopener noreferrer" class="promo-banner">
           <div>
-            <strong style="font-size: 12px">✈️ Trip.com 특별 혜택</strong><br />
-            <span style="font-size: 11px; opacity: 0.9">항공권 및 호텔 최저가 예약</span>
+            <strong style="font-size:12px">✈️ Trip.com 특별 혜택</strong><br />
+            <span style="font-size:11px;opacity:0.9">항공권 및 호텔 최저가 예약</span>
           </div>
-          <span style="background: #ff9500; color: #fff; padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: bold;">방문 ➔</span>
+          <span style="background:#ff9500;color:#fff;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:bold;">방문 ➔</span>
         </a>
 
-        <!-- Trip.com Sponsor Link 2 (기존 크기 유지 + 축소 이미지) -->
         <a
           href="https://sg.trip.com/sale/w/che9kfqsveffvvdt/jalanwinter.html?locale=en-sg&curr=sgd&transparentBar=1&Allianceid=8796691&SID=320666228&trip_sub1=&trip_sub3=P22786479"
           target="_blank"
           rel="noopener noreferrer"
           class="promo-banner-sub"
           title="Trip.com Japan Car Rentals Up to 50% Off"
-          aria-label="Trip.com Japan Car Rentals Up to 50% Off"
         >
           <img
             src="1zp1v12000uqmctsf7763.jpg"
@@ -606,15 +523,14 @@
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/1zp1v12000uqmctsf7763.jpg';}else{this.style.display='none';}"
           />
           <div class="promo-banner-sub-copy">
-            <strong style="font-size: 12px">🚗 Japan Car Rentals</strong><br />
-            <span style="font-size: 11px; opacity: 0.9">Up to 50% Off · Winter Trip</span>
+            <strong style="font-size:12px">🚗 Japan Car Rentals</strong><br />
+            <span style="font-size:11px;opacity:0.9">Up to 50% Off · Winter Trip</span>
           </div>
-          <span style="background: #00e5ff; color: #000; padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: bold; flex-shrink: 0;">자세히 ➔</span>
+          <span style="background:#00e5ff;color:#000;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:bold;flex-shrink:0;">자세히 ➔</span>
         </a>
       </div>
     </div>
 
-    <!-- 옵션/재난/음색/QR 모달 및 스크립트는 기존 v2.21a 구조 유지 -->
     <div id="options-modal" class="modal-backdrop" hidden onclick="if(event.target===this)closeOptionsModal()">
       <div class="modal-dialog">
         <div class="modal-head"><strong>⚙️ 앱 옵션 설정</strong><button class="btn" onclick="closeOptionsModal()">✕</button></div>
@@ -625,15 +541,9 @@
         <div class="option-box">
           <div class="option-title">🔍 라디오 검색 엔진 선택</div>
           <select id="search-engine-select" onchange="setSearchEngine(this.value)">
-            <option value="all">🌐 통합 검색 (Radio Browser + 한국 FM)</option>
+            <option value="all">🌐 통합 검색 (기본 30개)</option>
             <option value="simple">⚡ 심플 모드 (상위 15개)</option>
-            <option value="radiobrowser">🌍 Radio Browser API 전용</option>
-            <option value="koreafm">🇰🇷 한국 FM 목록 전용</option>
           </select>
-        </div>
-        <div class="option-box">
-          <div class="option-title">📱 구형 기기 호환 모드</div>
-          <label class="toggle-label"><input type="checkbox" id="legacy-mode-toggle" onchange="toggleLegacyMode(this.checked)" /><span>Android 5 이하 호환 모드</span></label>
         </div>
         <div class="option-box">
           <div class="option-title">🚨 재난 방송 아이콘 표시</div>
@@ -646,21 +556,13 @@
     <div id="disaster-modal" class="modal-backdrop" hidden onclick="if(event.target===this)closeDisasterModal()">
       <div class="modal-dialog">
         <div class="modal-head"><strong>🚨 지역별 재난 방송</strong><button class="btn" onclick="closeDisasterModal()">✕</button></div>
-        <select id="disaster-modal-region" onchange="renderDisasterModalList(this.value)">
-          <option value="ALL">🌐 전체</option>
-          <option value="US">🇺🇸 미국</option>
-          <option value="KR">🇰🇷 한국</option>
-          <option value="EU">🇪🇺 유럽</option>
-          <option value="PY">🇵🇾 파라과이</option>
-        </select>
         <div id="disaster-modal-list" class="disaster-region-list"></div>
       </div>
     </div>
 
-    <div class="modal-backdrop" id="audio-modal" hidden onclick="if(event.target===this)closeAudioModal()">
+    <div id="audio-modal" class="modal-backdrop" hidden onclick="if(event.target===this)closeAudioModal()">
       <div class="modal-dialog">
         <div class="modal-head"><strong>🎚 음색 및 증폭 설정</strong><button class="btn" onclick="closeAudioModal()">✕</button></div>
-        <div id="audio-modal-blocked-msg" class="eq-blocked-note" hidden>구형 기기 호환 모드에서는 EQ가 차단됩니다.</div>
         <select id="tone-preset" onchange="applyTonePreset(this.value)">
           <option value="flat">Natural / 원음</option>
           <option value="voice">Voice Clarity / 음성 선명</option>
@@ -669,11 +571,6 @@
         </select>
         <div id="audio-sliders"></div>
         <label class="audio-line"><input type="checkbox" id="auto-gain" onchange="updateAudioSettings()" style="width:18px;height:18px;margin-right:8px;"> Auto Gain</label>
-        <select id="freq-balance" onchange="updateAudioSettings()">
-          <option value="balanced">Balanced</option>
-          <option value="natural">Natural</option>
-          <option value="bass">Bass Focus</option>
-        </select>
         <button class="btn" onclick="resetAudioSettings()">기본값 복원</button>
       </div>
     </div>
@@ -685,49 +582,83 @@
           <img id="qr-radio" alt="QR 코드">
           <a id="radio-share-link" target="_blank" rel="noopener noreferrer">앱 주소 열기</a>
         </div>
-        <p class="qr-hint" id="radio-qr-note"></p>
       </div>
     </div>
 
     <script>
-      var uiLang = 'ko', searchBoxVisible = false, isSeniorMode = true, searchEngine = 'all', isLegacyMode = false, isDisasterActive = false;
       var UA = navigator.userAgent || '';
-      var isIOS = /iPad|iPhone|iPod/.test(UA);
       var androidMatch = UA.match(/Android\s+([0-9]+(?:\.[0-9]+)?)/i);
-      var isLegacyAndroid = androidMatch ? parseFloat(androidMatch[1]) <= 5.1 : false;
-      var latestSearch = 0, stationLogoView = true, currentScopeMode = 'no-eq', animFrameId = null, rainbowHue = 0, audioCtx = null, analyserL = null, analyserR = null, bassFilter, midFilter, trebleFilter, gainNode, compressor, waterfallHistory = [], useSyntheticEQ = false, simPhase = 0, audioRec = null, audioChunks = [];
-      var peakHold = new Array(32).fill(0);
-      var koreaFmPage = 'https://extrememanual.net/tools/korea-fm-radio-live-player';
-      var koreaFmStations = ['KBS1 라디오','KBS2 라디오 해피FM','KBS1 FM 클래식FM','KBS2 FM 쿨FM','SBS 러브FM','SBS 파워FM','MBC 표준FM','MBC FM4U','YTN 라디오','TBS FM','국악방송'];
+      var androidVersion = androidMatch ? parseFloat(androidMatch[1]) : null;
+      var isUnsupportedAndroid = androidVersion !== null && androidVersion < 10;
 
-      function isEqBlocked() { return !!(isLegacyAndroid || isLegacyMode); }
+      var DEFAULT_HD_PRESETS = [
+        { name: 'KEXP 90.3 Seattle (160K AAC)', url: 'https://kexp.streamguys1.com/kexp160.aac' },
+        { name: 'KEXP 90.3 Seattle (64K AAC)', url: 'https://kexp.streamguys1.com/kexp64.aac' }
+      ];
+
+      var uiLang = 'ko', searchBoxVisible = false, isSeniorMode = true, searchEngine = 'all', isDisasterActive = false;
+      var latestSearch = 0, stationLogoView = true, currentScopeMode = 'no-eq', animFrameId = null, rainbowHue = 0, simPhase = 0;
+      var audioCtx = null, analyserL = null, analyserR = null, bassFilter = null, midFilter = null, trebleFilter = null, gainNode = null, compressor = null;
+      var audioRec = null, audioChunks = [];
+      var peakHold = new Array(24).fill(0);
+      var audioConfig = [
+        ['bass', 'Bass', -12, 12, 0, 'dB'],
+        ['mid', 'Mid', -12, 12, 0, 'dB'],
+        ['treble', 'Treble', -12, 12, 0, 'dB'],
+        ['amplifier', 'Amplifier', 0, 12, 0, 'dB'],
+        ['spectrum-level', 'Spectrum Level', 10, 200, 65, '%']
+      ];
+
+      function enforceAndroid10Gate() {
+        var overlay = document.getElementById('android-gate-overlay');
+        var meta = document.getElementById('gate-detected-os');
+        if (!isUnsupportedAndroid) {
+          if (overlay) overlay.hidden = true;
+          return true;
+        }
+        var player = document.getElementById('radio-player');
+        if (player) { player.pause(); player.src = ''; }
+        stopAnimLoop();
+        if (meta) meta.textContent = '감지된 버전: Android ' + androidVersion;
+        if (overlay) overlay.hidden = false;
+        return false;
+      }
+
       function clearElement(el) { while (el.firstChild) el.removeChild(el.firstChild); }
       function toggleSearchBox() { searchBoxVisible = !searchBoxVisible; document.getElementById('search-box-row').hidden = !searchBoxVisible; }
       function setUILanguage(lang) { uiLang = lang === 'en' ? 'en' : 'ko'; document.documentElement.lang = uiLang; }
       function openOptionsModal() { document.getElementById('options-modal').hidden = false; }
       function closeOptionsModal() { document.getElementById('options-modal').hidden = true; }
-      function openDisasterModal() { document.getElementById('disaster-modal').hidden = false; }
+      function openDisasterModal() { renderDisasterList(); document.getElementById('disaster-modal').hidden = false; }
       function closeDisasterModal() { document.getElementById('disaster-modal').hidden = true; }
-      function openAudioModal() { if (!isEqBlocked()) document.getElementById('audio-modal').hidden = false; }
+      function openAudioModal() { if (enforceAndroid10Gate()) document.getElementById('audio-modal').hidden = false; }
       function closeAudioModal() { document.getElementById('audio-modal').hidden = true; }
       function openQRModal() { setupRadioQR(); document.getElementById('qr-modal').hidden = false; }
       function closeQRModal() { document.getElementById('qr-modal').hidden = true; }
       function toggleSeniorMode(v) { isSeniorMode = !!v; document.body.classList.toggle('senior-mode', isSeniorMode); localStorage.setItem('radio_senior_mode', String(isSeniorMode)); }
-      function toggleLegacyMode(v) { isLegacyMode = !!v; document.body.classList.toggle('legacy-mode', isLegacyMode); enforceEqBlockState(); }
       function toggleDisasterMode(v) { isDisasterActive = !!v; document.getElementById('disaster-alert-btn').hidden = !isDisasterActive; if (!isDisasterActive) closeDisasterModal(); }
       function setSearchEngine(v) { searchEngine = v; localStorage.setItem('radio_search_engine', v); }
       function toggleStationView() { stationLogoView = !stationLogoView; document.getElementById('radio-list').classList.toggle('logo-grid', stationLogoView); }
       function selectRadioChannel(val) { if (!val) return; document.getElementById('radio-kw').value = val; searchRadio(); }
 
-      function enforceEqBlockState() {
-        var blocked = isEqBlocked();
-        document.body.classList.toggle('eq-blocked', blocked);
-        document.getElementById('eq-blocked-banner').hidden = !blocked;
-        document.getElementById('audio-modal-blocked-msg').hidden = !blocked;
-        var sel = document.getElementById('scope-mode');
-        sel.disabled = blocked;
-        if (blocked) { sel.value = 'no-eq'; currentScopeMode = 'no-eq'; clearCanvas(); }
-        document.getElementById('open-audio-btn').disabled = blocked;
+      function renderDisasterList() {
+        var box = document.getElementById('disaster-modal-list');
+        clearElement(box);
+        var items = [
+          { name: 'NOAA Weather Radio (US)', url: 'https://www.weather.gov/nwr/' },
+          { name: 'KBS1 / YTN 재난 뉴스 (KR)', url: 'https://extrememanual.net/tools/korea-fm-radio-live-player' }
+        ];
+        items.forEach(function (st) {
+          var card = document.createElement('div');
+          card.className = 'disaster-station-card';
+          card.innerHTML = '<div class="disaster-station-info"><div class="disaster-station-title">' + st.name + '</div></div>';
+          var btn = document.createElement('button');
+          btn.className = 'btn btn-accent';
+          btn.textContent = '열기';
+          btn.onclick = function () { window.open(st.url, '_blank', 'noopener,noreferrer'); };
+          card.appendChild(btn);
+          box.appendChild(card);
+        });
       }
 
       function addStationRow(list, title, source, onClick, logoUrl) {
@@ -752,10 +683,10 @@
         row.appendChild(tag);
         row.onclick = onClick;
         list.appendChild(row);
-        return row;
       }
 
       function searchRadio() {
+        if (!enforceAndroid10Gate()) return;
         var kw = (document.getElementById('radio-kw').value || '').trim();
         if (!kw) return;
         var id = ++latestSearch;
@@ -763,9 +694,10 @@
         clearElement(list);
         var q = kw.toLowerCase();
         var isHd = q.indexOf('hd') !== -1;
+        var limit = searchEngine === 'simple' ? 15 : 30;
         var url = isHd
-          ? 'https://de1.api.radio-browser.info/json/stations/search?limit=30&hidebroken=true&tag=' + encodeURIComponent(q.replace(/\s+/g, ''))
-          : 'https://de1.api.radio-browser.info/json/stations/search?limit=30&hidebroken=true&name=' + encodeURIComponent(kw);
+          ? 'https://de1.api.radio-browser.info/json/stations/search?limit=' + limit + '&hidebroken=true&tag=' + encodeURIComponent(q.replace(/\s+/g, ''))
+          : 'https://de1.api.radio-browser.info/json/stations/search?limit=' + limit + '&hidebroken=true&name=' + encodeURIComponent(kw);
 
         fetch(url).then(function (r) { return r.json(); }).then(function (stations) {
           if (id !== latestSearch) return;
@@ -776,8 +708,7 @@
           stations.forEach(function (st) {
             var streamUrl = st.url_resolved || st.url;
             if (!streamUrl) return;
-            var badge = isHd ? 'HD ▶' : '재생 ▶';
-            addStationRow(list, st.name + ' [' + (st.countrycode || 'Global') + ']', badge, function () {
+            addStationRow(list, st.name + ' [' + (st.countrycode || 'Global') + ']', isHd ? 'HD ▶' : '재생 ▶', function () {
               playRadio(streamUrl, st.name);
             }, st.favicon);
           });
@@ -786,20 +717,76 @@
         });
       }
 
+      function ensureAudioGraph() {
+        if (!enforceAndroid10Gate()) return false;
+        var audio = document.getElementById('radio-player');
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!audio || !AudioCtx) return false;
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+          var source = audioCtx.createMediaElementSource(audio);
+          var splitter = audioCtx.createChannelSplitter(2);
+          analyserL = audioCtx.createAnalyser();
+          analyserR = audioCtx.createAnalyser();
+          analyserL.fftSize = 1024;
+          analyserR.fftSize = 1024;
+
+          bassFilter = audioCtx.createBiquadFilter(); bassFilter.type = 'lowshelf'; bassFilter.frequency.value = 220;
+          midFilter = audioCtx.createBiquadFilter(); midFilter.type = 'peaking'; midFilter.frequency.value = 1400; midFilter.Q.value = 0.8;
+          trebleFilter = audioCtx.createBiquadFilter(); trebleFilter.type = 'highshelf'; trebleFilter.frequency.value = 4000;
+          gainNode = audioCtx.createGain();
+          compressor = audioCtx.createDynamicsCompressor();
+
+          source.connect(bassFilter);
+          bassFilter.connect(midFilter);
+          midFilter.connect(trebleFilter);
+          trebleFilter.connect(gainNode);
+          gainNode.connect(compressor);
+          compressor.connect(audioCtx.destination);
+          trebleFilter.connect(splitter);
+          splitter.connect(analyserL, 0);
+          splitter.connect(analyserR, 1);
+          updateAudioSettings();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+        return true;
+      }
+
       function playRadio(url, name) {
+        if (!enforceAndroid10Gate()) return;
         var player = document.getElementById('radio-player');
         document.getElementById('radio-text').textContent = '[LIVE] ' + name;
-        if (isIOS || isLegacyMode) player.removeAttribute('crossorigin');
-        else player.setAttribute('crossorigin', 'anonymous');
+        player.setAttribute('crossorigin', 'anonymous');
         player.src = url;
-        player.play().catch(function () {});
-        autoAddPreset(name, url);
+        player.play().then(function () {
+          autoAddPreset(name, url);
+          if (currentScopeMode !== 'no-eq') initStereoEQ();
+        }).catch(function () {
+          // CORS 미지원 스트림 폴백: crossorigin 제거 후 재시도
+          player.removeAttribute('crossorigin');
+          player.src = url;
+          player.play().then(function () {
+            autoAddPreset(name, url);
+            if (currentScopeMode !== 'no-eq') initStereoEQ();
+          }).catch(function () {
+            document.getElementById('radio-text').textContent = '[연결 실패] ' + name;
+          });
+        });
       }
 
       function loadUserPresets() {
         var sel = document.getElementById('user-preset-select');
         sel.innerHTML = '<option value="">-- 저장된 즐겨찾기 --</option>';
-        var presets = JSON.parse(localStorage.getItem('radio_presets') || '[]');
+        var presets = [];
+        try {
+          var raw = localStorage.getItem('radio_presets');
+          if (raw === null) {
+            presets = DEFAULT_HD_PRESETS.slice();
+            localStorage.setItem('radio_presets', JSON.stringify(presets));
+          } else {
+            presets = JSON.parse(raw) || [];
+          }
+        } catch (e) { presets = DEFAULT_HD_PRESETS.slice(); }
         presets.forEach(function (p) {
           var opt = document.createElement('option');
           opt.value = p.url;
@@ -807,6 +794,7 @@
           sel.appendChild(opt);
         });
       }
+
       function autoAddPreset(name, url) {
         var presets = JSON.parse(localStorage.getItem('radio_presets') || '[]');
         if (!presets.some(function (p) { return p.url === url; })) {
@@ -815,13 +803,24 @@
           loadUserPresets();
         }
       }
-      function playUserPreset(url) { if (url) playRadio(url, '즐겨찾기 방송'); }
+
+      function playUserPreset(url) {
+        if (!url) return;
+        var sel = document.getElementById('user-preset-select');
+        var name = sel.options[sel.selectedIndex].text.replace(/^⭐\s*/, '');
+        playRadio(url, name);
+      }
+
       function deleteUserPreset() {
         var url = document.getElementById('user-preset-select').value;
         if (!url) return;
         var presets = JSON.parse(localStorage.getItem('radio_presets') || '[]').filter(function (p) { return p.url !== url; });
         localStorage.setItem('radio_presets', JSON.stringify(presets));
         loadUserPresets();
+      }
+
+      function stopAnimLoop() {
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
       }
 
       function clearCanvas() {
@@ -837,22 +836,234 @@
         ctx.fillText('NO EQ MODE - POWER SAVING ACTIVE', 15, canvas.height / 2);
       }
 
-      function setScopeMode(mode) { currentScopeMode = mode || 'no-eq'; clearCanvas(); }
+      function setScopeMode(mode) {
+        if (!enforceAndroid10Gate()) return;
+        currentScopeMode = mode || 'no-eq';
+        if (currentScopeMode === 'no-eq') { stopAnimLoop(); clearCanvas(); }
+        else initStereoEQ();
+      }
+
+      function fillFallbackData(freqL, freqR, timeL, timeR, isPlaying) {
+        simPhase += 0.14;
+        var scale = (audioVal('spectrum-level') || 65) / 65;
+        for (var i = 0; i < freqL.length; i++) {
+          if (!isPlaying) {
+            freqL[i] = 0; freqR[i] = 0; timeL[i] = 128; timeR[i] = 128;
+          } else {
+            var decay = Math.exp(-i / (freqL.length * 0.25));
+            var w1 = Math.sin(simPhase + i * 0.18) * 0.5 + 0.5;
+            var w2 = Math.cos(simPhase * 1.3 + i * 0.27) * 0.5 + 0.5;
+            freqL[i] = Math.min(255, Math.floor((w1 * 150 + w2 * 85) * decay * scale));
+            freqR[i] = Math.min(255, Math.floor((w2 * 150 + w1 * 85) * decay * scale));
+            timeL[i] = Math.max(0, Math.min(255, 128 + Math.sin(simPhase * 2 + i * 0.25) * 65 * decay));
+            timeR[i] = Math.max(0, Math.min(255, 128 + Math.cos(simPhase * 2.1 + i * 0.25) * 65 * decay));
+          }
+        }
+      }
+
+      function initStereoEQ() {
+        if (!ensureAudioGraph()) return;
+        var audio = document.getElementById('radio-player');
+        var canvas = document.getElementById('scopeCanvas');
+        var ctx = canvas.getContext('2d');
+        canvas.width = canvas.clientWidth || 300;
+        canvas.height = canvas.clientHeight || 130;
+
+        var binCount = analyserL.frequencyBinCount;
+        var freqL = new Uint8Array(binCount), freqR = new Uint8Array(binCount);
+        var timeL = new Uint8Array(binCount), timeR = new Uint8Array(binCount);
+        stopAnimLoop();
+
+        function render() {
+          if (currentScopeMode === 'no-eq') { clearCanvas(); return; }
+
+          analyserL.getByteFrequencyData(freqL);
+          analyserR.getByteFrequencyData(freqR);
+          analyserL.getByteTimeDomainData(timeL);
+          analyserR.getByteTimeDomainData(timeR);
+
+          var isPlaying = !audio.paused && !audio.ended && audio.readyState >= 2;
+          var energy = 0;
+          for (var c = 0; c < 16 && c < freqL.length; c++) energy += freqL[c];
+          if (energy === 0) {
+            fillFallbackData(freqL, freqR, timeL, timeR, isPlaying);
+          }
+
+          ctx.fillStyle = 'rgba(5, 5, 5, 0.28)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          rainbowHue = (rainbowHue + 1) % 360;
+
+          var levelGain = (audioVal('spectrum-level') || 65) / 65;
+
+          if (currentScopeMode === 'combined-wave') {
+            drawCombinedWave(ctx, canvas.width, canvas.height, timeL, timeR);
+          } else if (currentScopeMode === 'rainbow-led') {
+            drawRainbowLED(ctx, canvas.width, canvas.height, freqL, freqR, levelGain);
+          } else if (currentScopeMode === 'radial-3d') {
+            drawRadial3D(ctx, canvas.width, canvas.height, freqL, levelGain);
+          } else {
+            drawCyberBars(ctx, canvas.width, canvas.height, freqL, freqR, levelGain);
+          }
+
+          animFrameId = requestAnimationFrame(render);
+        }
+        render();
+      }
+
+      /* 2. 2CH Waveform */
+      function drawCombinedWave(ctx, width, height, timeL, timeR) {
+        var step = Math.max(1, Math.floor(timeL.length / 180));
+        var slice = width / (timeL.length / step);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'hsl(' + rainbowHue + ', 100%, 55%)';
+        ctx.beginPath();
+        for (var i = 0, x = 0; i < timeL.length; i += step, x += slice) {
+          var y = (timeL[i] / 256) * height;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = 'hsl(' + ((rainbowHue + 180) % 360) + ', 100%, 55%)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        for (var j = 0, xR = 0; j < timeR.length; j += step, xR += slice) {
+          var yR = (timeR[j] / 256) * height;
+          if (j === 0) ctx.moveTo(xR, yR); else ctx.lineTo(xR, yR);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      /* 3. Peak Spectrum Bars */
+      function drawCyberBars(ctx, width, height, freqL, freqR, levelGain) {
+        var bars = 24, barW = width / bars;
+        for (var i = 0; i < bars; i++) {
+          var idx = Math.min(freqL.length - 1, i * 2);
+          var val = Math.min(255, ((freqL[idx] + freqR[idx]) * 0.5) * levelGain);
+          var h = (val / 255) * (height - 18);
+          if (h > peakHold[i]) peakHold[i] = h; else peakHold[i] = Math.max(0, peakHold[i] - 1.5);
+          ctx.fillStyle = '#00ffcc';
+          ctx.fillRect(i * barW + 2, height - h, barW - 4, h);
+          ctx.fillStyle = '#ff0055';
+          ctx.fillRect(i * barW + 2, height - peakHold[i] - 2, barW - 4, 2);
+        }
+      }
+
+      /* 4. Stereo LED Meter (L/R) */
+      function drawRainbowLED(ctx, width, height, freqL, freqR, levelGain) {
+        var half = height / 2, bars = 28, barW = (width - 16) / bars, rows = 8, rowH = (half - 12) / rows;
+        for (var i = 0; i < bars; i++) {
+          var idx = Math.min(freqL.length - 1, i * 2);
+          var activeL = Math.floor((Math.min(255, freqL[idx] * levelGain) / 255) * rows);
+          var activeR = Math.floor((Math.min(255, freqR[idx] * levelGain) / 255) * rows);
+          var x = 8 + i * barW;
+          for (var r = 0; r < rows; r++) {
+            ctx.fillStyle = r < activeL ? 'hsl(' + ((i * 8 + r * 10 + rainbowHue) % 360) + ', 85%, 60%)' : 'rgba(30,30,30,0.4)';
+            ctx.fillRect(x + 1, half - 4 - (r + 1) * rowH, barW - 2, rowH - 2);
+            ctx.fillStyle = r < activeR ? 'hsl(' + ((i * 8 + r * 10 + rainbowHue + 180) % 360) + ', 85%, 60%)' : 'rgba(30,30,30,0.4)';
+            ctx.fillRect(x + 1, height - 4 - (r + 1) * rowH, barW - 2, rowH - 2);
+          }
+        }
+      }
+
+      /* 5. Radial Circular Scope */
+      function drawRadial3D(ctx, width, height, freq, levelGain) {
+        var cx = width / 2, cy = height / 2, baseR = 22;
+        ctx.lineWidth = 3;
+        for (var i = 0; i < 36; i++) {
+          var idx = Math.min(freq.length - 1, i * 2);
+          var angle = (i / 36) * Math.PI * 2;
+          var len = (Math.min(255, freq[idx] * levelGain) / 255) * 44;
+          ctx.strokeStyle = 'hsl(' + ((i * 10 + rainbowHue) % 360) + ', 100%, 55%)';
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * baseR, cy + Math.sin(angle) * baseR);
+          ctx.lineTo(cx + Math.cos(angle) * (baseR + len), cy + Math.sin(angle) * (baseR + len));
+          ctx.stroke();
+        }
+      }
+
+      function initAudioControls() {
+        var root = document.getElementById('audio-sliders');
+        clearElement(root);
+        audioConfig.forEach(function (cfg) {
+          var row = document.createElement('div');
+          row.className = 'audio-line';
+          row.innerHTML = '<label for="' + cfg[0] + '">' + cfg[1] + '</label>' +
+            '<input type="range" id="' + cfg[0] + '" min="' + cfg[2] + '" max="' + cfg[3] + '" value="' + cfg[4] + '" oninput="updateAudioSettings()">' +
+            '<output id="' + cfg[0] + '-value">' + cfg[4] + cfg[5] + '</output>';
+          root.appendChild(row);
+        });
+      }
+
+      function audioVal(id) { var el = document.getElementById(id); return Number(el ? el.value : 0) || 0; }
+      function updateAudioSettings() {
+        audioConfig.forEach(function (cfg) {
+          var val = audioVal(cfg[0]);
+          var out = document.getElementById(cfg[0] + '-value');
+          if (out) out.textContent = val + cfg[5];
+        });
+        if (bassFilter && audioCtx) {
+          bassFilter.gain.value = audioVal('bass');
+          midFilter.gain.value = audioVal('mid');
+          trebleFilter.gain.value = audioVal('treble');
+          gainNode.gain.value = Math.pow(10, audioVal('amplifier') / 20);
+          compressor.threshold.value = document.getElementById('auto-gain').checked ? -18 : -8;
+        }
+      }
+
+      function applyTonePreset(name) {
+        var presets = { flat: [0, 0, 0], voice: [-3, 4, 3], warm: [3, 1, -2], music: [3, 0, 2] };
+        var vals = presets[name] || presets.flat;
+        ['bass', 'mid', 'treble'].forEach(function (id, idx) { document.getElementById(id).value = vals[idx]; });
+        updateAudioSettings();
+      }
+
+      function resetAudioSettings() {
+        audioConfig.forEach(function (cfg) { document.getElementById(cfg[0]).value = cfg[4]; });
+        document.getElementById('tone-preset').value = 'flat';
+        document.getElementById('auto-gain').checked = false;
+        updateAudioSettings();
+      }
+
+      function toggleAudioRecord() {
+        if (!enforceAndroid10Gate()) return;
+        var audio = document.getElementById('radio-player');
+        var btn = document.getElementById('recBtn');
+        var status = document.getElementById('recStatus');
+        var saveBtn = document.getElementById('audioSave');
+        if (!audio.src) return alert('먼저 라디오 방송을 재생해 주세요.');
+        if (!audioRec || audioRec.state === 'inactive') {
+          var stream = audio.captureStream ? audio.captureStream() : null;
+          if (!stream || typeof MediaRecorder === 'undefined') return alert('이 브라우저에서는 실시간 녹음을 지원하지 않습니다.');
+          audioChunks = [];
+          audioRec = new MediaRecorder(stream);
+          audioRec.ondataavailable = function (e) { if (e.data.size > 0) audioChunks.push(e.data); };
+          audioRec.onstop = function () {
+            saveBtn.href = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/mp3' }));
+            saveBtn.style.display = 'inline-block';
+            status.textContent = '녹음 완료!';
+          };
+          audioRec.start();
+          btn.textContent = '녹음 중지';
+          status.textContent = '녹음 중...';
+        } else {
+          audioRec.stop();
+          btn.textContent = '녹음 시작';
+        }
+      }
+
       function setupRadioQR() {
         var url = window.location.href.split('#')[0];
         document.getElementById('qr-radio').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
         document.getElementById('radio-share-link').href = url;
       }
-      function toggleAudioRecord() {}
-      function applyTonePreset() {}
-      function updateAudioSettings() {}
-      function resetAudioSettings() {}
-      function renderDisasterModalList() {}
 
       window.onload = function () {
+        if (!enforceAndroid10Gate()) return;
+        initAudioControls();
         loadUserPresets();
         clearCanvas();
-        enforceEqBlockState();
+        setupRadioQR();
       };
     </script>
   </body>

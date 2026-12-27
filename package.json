@@ -1,6 +1,6 @@
 {
   "name": "internet-radio-player",
-  "version": "2.21.0",
+  "version": "2.22.0",
   "main": "server_3.js",
   "scripts": {
     "start": "node server_3.js"
