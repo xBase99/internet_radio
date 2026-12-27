@@ -1,0 +1,12 @@
+{
+  "name": "internet-radio-player",
+  "version": "2.21.0",
+  "main": "server_3.js",
+  "scripts": {
+    "start": "node server_3.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
